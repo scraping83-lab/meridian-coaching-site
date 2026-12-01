@@ -32,3 +32,8 @@ test("empty input reports every field", () => {
   const errors = validateContact({});
   assert.deepEqual(Object.keys(errors).sort(), ["email", "message", "name"]);
 });
+
+test("whitespace-only input counts as empty", () => {
+  const errors = validateContact({ name: "   ", email: " ", message: "\n\t" });
+  assert.deepEqual(Object.keys(errors).sort(), ["email", "message", "name"]);
+});

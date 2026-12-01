@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  ADDONS,
   PLANS,
   addonCost,
   annualTotal,
@@ -46,4 +47,13 @@ test("every plan has a positive price and at least one session", () => {
     assert.ok(plan.monthly > 0, `${key} price`);
     assert.ok(plan.sessions >= 1, `${key} sessions`);
   }
+});
+
+test("billing defaults to monthly when omitted", () => {
+  assert.equal(monthlyPrice("momentum"), monthlyPrice("momentum", "monthly"));
+  assert.notEqual(monthlyPrice("momentum"), monthlyPrice("momentum", "annual"));
+});
+
+test("the add-on catalogue is exactly the two documented add-ons", () => {
+  assert.deepEqual(Object.keys(ADDONS).sort(), ["mock", "resume"]);
 });

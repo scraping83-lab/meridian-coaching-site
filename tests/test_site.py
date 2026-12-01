@@ -146,6 +146,61 @@ def test_contact_form_fields_have_labels():
         assert label is not None, f"unlabelled field: {field.get('name')}"
 
 
+def test_contact_form_has_an_error_slot_for_every_text_field():
+    form = load("contact.html").select_one("#contact-form")
+    fields = {f["name"] for f in form.find_all(["input", "textarea"])}
+    slots = {span["data-error-for"] for span in form.select("[data-error-for]")}
+    assert fields == slots
+
+
+def test_every_image_declares_dimensions():
+    missing = []
+    for page in PAGES:
+        for img in load(page).find_all("img"):
+            if not (img.get("width") and img.get("height")):
+                missing.append(f"{page}: {img.get('src')}")
+    assert not missing, missing
+
+
+def test_no_inline_event_handlers():
+    offenders = []
+    for page in PAGES:
+        for tag in load(page).find_all(True):
+            for attr in tag.attrs:
+                if attr.lower().startswith("on"):
+                    offenders.append(f"{page}: <{tag.name} {attr}>")
+    assert not offenders, offenders
+
+
+def test_scripts_load_as_modules():
+    for page in PAGES:
+        scripts = load(page).find_all("script", src=True)
+        assert scripts, f"{page} has no script"
+        for script in scripts:
+            assert script.get("type") == "module"
+
+
+def test_brand_link_returns_home_on_every_page():
+    for page in PAGES:
+        brand = load(page).select_one("header a.brand")
+        assert brand is not None and brand["href"] == "index.html", page
+
+
+def test_css_urls_resolve():
+    css = (SITE / "styles.css").read_text(encoding="utf-8")
+    for ref in re.findall(r"url\(['\"]?([^'\")]+)['\"]?\)", css):
+        assert (SITE / ref).is_file(), ref
+
+
+def test_calculator_lists_every_plan_from_the_module():
+    soup = load("pricing.html")
+    offered = {opt["value"] for opt in soup.select('#calculator [name="plan"] option')}
+    module = (SITE / "js" / "pricing.js").read_text(encoding="utf-8")
+    plans_block = module.split("export const PLANS", 1)[1].split("};", 1)[0]
+    defined = set(re.findall(r"(\w+):\s*\{", plans_block))
+    assert offered == defined
+
+
 def test_no_placeholder_copy():
     pattern = re.compile(r"lorem ipsum|\bTODO\b|\bTBD\b|FIXME|placeholder text", re.IGNORECASE)
     offenders = []

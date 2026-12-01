@@ -15,6 +15,10 @@ if (calculator) {
     output.textContent = `Total: $${monthlyTotal(plan, billing, addons).toFixed(2)} per month`;
   };
   calculator.addEventListener("change", update);
+  calculator.addEventListener("submit", (event) => {
+    event.preventDefault();
+    update();
+  });
   update();
 }
 
