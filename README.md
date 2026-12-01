@@ -17,3 +17,5 @@ pip install -r requirements-dev.txt
 pytest -v
 npm test
 ```
+
+## Added github actions workflow
