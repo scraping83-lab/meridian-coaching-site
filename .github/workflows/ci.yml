@@ -20,20 +20,20 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -r requirements-dev.txt
       - run: pytest -v
-node:
-  runs-on: ubuntu-latest
-  steps:
-    - uses: actions/checkout@v7
-    - uses: actions/setup-node@v7
-      with:
-        node-version: "22"
-    - run: npm test
-lighthouse:
-  runs-on: ubuntu-latest
-  steps:
-    - uses: actions/checkout@v7
-    - name: Lighthouse CI 
-      uses: treosh/lighthouse-ci-actions@v12
-      with:
-        configPath: ./lighthouserc.json
-        uploadArtifacts: true
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+      - run: npm test
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lighthouse CI 
+        uses: treosh/lighthouse-ci-actions@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
