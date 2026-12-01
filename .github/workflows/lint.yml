@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: "22"
       - run: npm ci
-      - run: npx html-validate "site/**/*.css"
+      - run: npx html-validate "site/**/*.html"
   stylelint:
     runs-on: ubuntu-latest
     steps:
