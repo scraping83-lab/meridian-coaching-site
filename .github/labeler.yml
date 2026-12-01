@@ -10,6 +10,6 @@ workflows:
 docs:
 -changed-files:
     - any-glob-to-any-file: 
-        - README.MD
+        - README.md
         - "**/*.md"
   
