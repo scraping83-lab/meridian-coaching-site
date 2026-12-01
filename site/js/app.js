@@ -2,6 +2,7 @@
 
 import { monthlyTotal } from "./pricing.js";
 import { validateContact } from "./validate.js";
+const debug = true;
 
 const calculator = document.querySelector("#calculator");
 if (calculator) {
