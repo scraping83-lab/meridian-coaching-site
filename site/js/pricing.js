@@ -12,7 +12,7 @@ export const ADDONS = {
   mock: { label: "Mock interview", price: 79 },
 };
 
-export const ANNUAL_DISCOUNT = 0.25;
+export const ANNUAL_DISCOUNT = 0.15;
 
 function planOrThrow(planKey) {
   const plan = PLANS[planKey];
